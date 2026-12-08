@@ -1,0 +1,26 @@
+{
+  "functions": [
+    {
+      "id": "QUOTE",
+      "name": "QUOTE",
+      "description": "Returns a quote field for a BOOMberg symbol. Use mode and source alongside numeric values.",
+      "helpUrl": "https://localhost:3002/taskpane.html",
+      "parameters": [
+        { "name": "symbol", "description": "BOOMberg symbol, such as AAPL.", "type": "string" },
+        { "name": "field", "description": "Price (default), change, changepercent, name, assetclass, currency, mode, source, asof, or timing.", "type": "string", "optional": true }
+      ],
+      "result": { "type": "any", "dimensionality": "scalar" }
+    },
+    {
+      "id": "HISTORY",
+      "name": "HISTORY",
+      "description": "Spills price history with timestamps and data provenance into adjacent cells.",
+      "helpUrl": "https://localhost:3002/taskpane.html",
+      "parameters": [
+        { "name": "symbol", "description": "BOOMberg symbol, such as AAPL.", "type": "string" },
+        { "name": "range", "description": "One of 1D, 1W, 1M, 3M, or 1Y.", "type": "string" }
+      ],
+      "result": { "type": "any", "dimensionality": "matrix" }
+    }
+  ]
+}

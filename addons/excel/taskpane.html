@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BOOMberg for Excel</title>
+    <link rel="stylesheet" href="/taskpane.css">
+    <script src="https://officeapis.public.onecdn.static.microsoft/1/office.js"></script>
+    <script type="module" src="/functions.mjs"></script>
+    <script type="module" src="/taskpane.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="/icon-32.png" width="32" height="32" alt="">
+        <h1>BOOMberg</h1>
+      </header>
+      <p>Import a quote or price history into a new worksheet.</p>
+      <form id="import-form">
+        <label for="symbol">Symbol</label>
+        <input id="symbol" name="symbol" required maxlength="32" placeholder="AAPL" value="AAPL" autocomplete="off" spellcheck="false">
+        <label for="range">History range</label>
+        <select id="range" name="range">
+          <option value="1D">1 day</option>
+          <option value="1W">1 week</option>
+          <option value="1M" selected>1 month</option>
+          <option value="3M">3 months</option>
+          <option value="1Y">1 year</option>
+        </select>
+        <div class="actions">
+          <button type="submit" value="quote" disabled>Add quote sheet</button>
+          <button type="submit" value="history" disabled>Add history sheet</button>
+        </div>
+      </form>
+      <p id="status" role="status" aria-live="polite">Connecting to Excel…</p>
+      <section aria-labelledby="formulas-heading">
+        <h2 id="formulas-heading">Worksheet formulas</h2>
+        <ul>
+          <li><code>=BOOMBERG.QUOTE("AAPL","price")</code></li>
+          <li><code>=BOOMBERG.QUOTE("AAPL","mode")</code></li>
+          <li><code>=BOOMBERG.HISTORY("AAPL","1M")</code></li>
+        </ul>
+        <p>Check the source, mode, and timestamp before using a value. Demo rows contain synthetic prices.</p>
+      </section>
+    </main>
+  </body>
+</html>
